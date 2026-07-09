@@ -12,6 +12,17 @@ public class StringUtils {
         // TODO: ถ้า text เป็น null ให้ throw IllegalArgumentException
         // TODO: วนนับสระ a,e,i,o,u (พิมพ์เล็ก/ใหญ่) แล้ว return
         //       (ใช้ตัวแปร local เท่านั้น = pure function)
-        return 0;
+        if (text == null) {
+            throw new IllegalArgumentException("text can not be null");
+        }
+        int count = 0;
+        String vowels = "aeiouAEIOU";
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i); //เลือกดึงตัวอักษรตำแหน่ง i
+            if (vowels.indexOf(c) != -1) { //เช็คว่า c มีอยู่ใน vowels มั้ย
+                count++;
+            }
+        }
+        return count;
     }
 }
